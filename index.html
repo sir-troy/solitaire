@@ -413,6 +413,7 @@ kbd{font-family:var(--ui);font-size:12px;padding:2px 7px;border-radius:6px;borde
       <button class="btn" id="bRules" title="Game rules & difficulty"><i>⚙</i><span>Rules</span></button>
       <button class="btn" id="bMusic" title="Music on/off (M)"><i>♫</i><span>Music</span></button>
       <button class="btn" id="bSound" title="Sound effects on/off"><i id="soundIcon">♪</i><span>Effects</span></button>
+      <button class="btn" id="bFull" title="Fullscreen (F)" aria-label="Fullscreen"><i id="fullIcon">⛶</i><span>Fullscreen</span></button>
       <button class="btn" id="bMenu" title="Menu (Esc)"><i>☰</i><span>Menu</span></button>
     </div>
   </header>
@@ -1474,5 +1475,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>relayout()
   </div>
 </footer>
 <script src="useful-indeed/badge.js" defer></script>
+<style>@media (min-width:1100px){#hud{flex-wrap:nowrap}.stage-pill{flex:1 1 auto;overflow:hidden}.stage-pill small{overflow:hidden;text-overflow:ellipsis}.stats{margin-left:0}.tools{margin-left:auto}}.ui-help-btn,.ui-foot-toggle{background:var(--panel)!important;color:var(--ink)!important;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)!important}.ui-foot.ui-foot--float{background:var(--panel)!important;color:var(--ink)!important;border-color:color-mix(in srgb,var(--accent) 30%,transparent)!important}.ui-foot.ui-foot--float a,.ui-foot.ui-foot--float button{color:var(--ink)!important}</style>
+<script>(function(){function tg(){var d=document;if(!d.fullscreenElement){(d.documentElement.requestFullscreen||d.documentElement.webkitRequestFullscreen||function(){}).call(d.documentElement)}else{(d.exitFullscreen||d.webkitExitFullscreen).call(d)}}var b=document.getElementById("bFull");if(!document.fullscreenEnabled&&!document.webkitFullscreenEnabled){b.hidden=true;return}b.addEventListener("click",tg);document.addEventListener("keydown",function(e){if((e.key==="f"||e.key==="F")&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||"")){tg()}});document.addEventListener("fullscreenchange",function(){b.title=document.fullscreenElement?"Exit fullscreen (F)":"Fullscreen (F)"})})();</script>
 </body>
 </html>
