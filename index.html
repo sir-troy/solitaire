@@ -20,11 +20,12 @@
 <meta name="version" content="1.0">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="apple-touch-icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=IBM+Plex+Mono:wght@400;500&display=block">
 <link rel="stylesheet" href="useful-indeed/footer.css">
 <script src="version-log.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Orbitron:wght@500;700;900&family=Cormorant+Garamond:wght@600;700&family=Comfortaa:wght@500;700&family=Exo+2:wght@500;700;800&family=Uncial+Antiqua&family=Josefin+Sans:wght@600;700&family=Marcellus&family=Philosopher:wght@700&family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Orbitron:wght@500;700;900&family=Cormorant+Garamond:wght@600;700&family=Comfortaa:wght@500;700&family=Exo+2:wght@500;700;800&family=Uncial+Antiqua&family=Josefin+Sans:wght@600;700&family=Marcellus&family=Philosopher:wght@700&family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=block" rel="stylesheet">
 <style>
 /* Layout idea: a themed "world" (canvas atmosphere) behind a framed card table; HUD on top, overlays for menu/map/themes/victory. */
 :root{
@@ -1469,9 +1470,13 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>relayout()
 <script>(function(){var b=document.querySelector('.ui-help-btn'),d=document.querySelector('.ui-help');function c(){d.classList.remove('on')}b.onclick=function(){d.classList.add('on')};d.onclick=function(e){if(e.target===d)c()};d.querySelector('.ui-help-x').onclick=c;document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('on')){e.stopPropagation();c()}},true);})();</script>
 <footer class="ui-foot ui-foot--float">
   <div class="ui-foot-in">
-    <a class="ui-foot-brand" href="https://useful-indeed.com" title="More small, free tools on useful-indeed"><img src="useful-indeed/logo.svg" alt="useful-indeed logo" width="22" height="22"><span>© <span data-ui-year>2026</span> <b>useful-indeed</b></span></a>
-    <nav class="ui-foot-nav" aria-label="Site"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
-    <button type="button" class="ui-foot-ver" data-ui-ver>v1.0 · Version log</button>
+    <span class="ui-foot-kick">More small, free tools</span>
+    <a class="ui-foot-brand" href="https://useful-indeed.com" title="More small, free tools on useful-indeed"><svg viewBox="22 10 90 100" aria-hidden="true"><path class="ui-foot-u" d="M36 46v28a28 28 0 0 0 56 0V46" fill="none" stroke-width="14" stroke-linecap="round"/><g><circle class="ui-foot-d" cx="56" cy="86" r="6" fill="#8b5cf6"/><circle class="ui-foot-d" cx="72" cy="86" r="6" fill="#e9a512"/><circle class="ui-foot-d" cx="50" cy="72" r="6" fill="#ffd23f"/><circle class="ui-foot-d" cx="64" cy="72" r="6" fill="#ce1126"/><circle class="ui-foot-d" cx="78" cy="72" r="6" fill="#ff5e7e"/><circle class="ui-foot-d" cx="57" cy="58" r="6" fill="#16a34a"/><circle class="ui-foot-d" cx="71" cy="58" r="6" fill="#3ec7c0"/><circle class="ui-foot-d" cx="64" cy="42" r="6" fill="#5b8cff"/><circle class="ui-foot-d" cx="50" cy="28" r="6" fill="#2F5D8A"/><circle class="ui-foot-d" cx="80" cy="22" r="6" fill="#a594ff"/></g><circle class="ui-foot-k" cx="104" cy="104" r="6"/></svg><span class="ui-foot-w">useful, indeed.</span><span class="ui-foot-arr" aria-hidden="true">&#8599;</span></a>
+    <div class="ui-foot-side">
+      <nav class="ui-foot-nav" aria-label="Site"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
+      <div class="ui-foot-act"><button type="button" class="ui-foot-ver" data-ui-ver>v1.0 · Version log</button></div>
+      <div class="ui-foot-copy">&copy; <span data-ui-year>2026</span> useful-indeed &middot; runs in your browser</div>
+    </div>
   </div>
 </footer>
 <script src="useful-indeed/badge.js" defer></script>
