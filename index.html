@@ -1319,7 +1319,7 @@ function renderMap(){
       const i=w*2+k,s=STAGES[i],locked=i>=save.unlocked,st=save.stars[i]||0;
       const pass=s.rec===Infinity?'∞ passes':`${s.rec} pass${s.rec>1?'es':''}`;
       h+=`<button class="node${i===save.unlocked-1?' current':''}" data-stage="${i}" ${locked?'disabled':''}>
-        <span class="num">${locked?'🔒︎':i+1}</span>
+        <span class="num">${locked?'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-label="Locked" role="img"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>':i+1}</span>
         <span><b>${s.name}</b><small>Draw ${s.draw} · ${pass} · ${fmt(s.time)} · ${s.moves} moves</small></span>
         <span class="st">${[0,1,2].map(j=>`<span class="${j<st?'':'o'}">★</span>`).join('')}</span></button>`;
     }
@@ -1462,7 +1462,67 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>relayout()
 <li>In Draw Three, plan ahead: the order of cards in the deck matters on every pass.</li>
 </ul>
 <h2>A short history</h2>
-<p>Patience games, as solitaire is called in Britain, have been played with cards for at least two centuries. Klondike became the best-known version worldwide after it came with personal computers, where it also helped many people learn to use a mouse.</p></div><!--/more--><h2>Questions</h2>
+<p>Patience games, as solitaire is called in Britain, have been played with cards for at least two centuries. Klondike became the best-known version worldwide after it came with personal computers, where it also helped many people learn to use a mouse.</p><!--words--><style>.ui-words{margin:30px 0 0}.ui-words h2{margin:30px 0 12px}.ui-words p{margin:0 0 14px}.ui-words ul,.ui-words ol{margin:0 0 22px;padding-left:22px;display:grid;gap:8px}.ui-words+h2{margin-top:30px}.ui-words li{margin:0}.ui-words code{white-space:normal;overflow-wrap:anywhere}.ui-words li>code:first-child{margin-right:.45em}.ui-words a{color:inherit}</style><div class="ui-words"><h2>The first minute decides a lot</h2>
+<p>Before you touch the deck, look at the whole table. Seven cards are face up. Ask three questions. Is there an Ace or a Two that can go up immediately? Is there a move that turns over a hidden card? And if there are two such moves, which of them uncovers the longer column?</p>
+<p>The columns hide 0, 1, 2, 3, 4, 5 and 6 cards from left to right. That is 21 hidden cards, and the 24 others wait in the deck. Every hidden card you turn over makes the rest of the game easier. This is why a move that uncovers something nearly always beats a move that only looks tidy.</p>
+<h2>How to choose between two moves</h2>
+<ol>
+<li><b>Turn over a card from a long column</b> before a short one.</li>
+<li><b>Use the table before the deck.</b> A card you take from the deck does not uncover anything.</li>
+<li><b>If a red 8 can go on two different black 9s,</b> choose the one whose column you do not need to dig into soon. You are about to make it heavier.</li>
+<li><b>Before you empty a column, look for a King.</b> Under Classic rules, an empty space without a King is only a hole.</li>
+<li><b>Prefer the King that helps.</b> If you have a black Queen waiting, bring down a red King.</li>
+</ol>
+<h2>When to keep cards off the foundations</h2>
+<p>Aces and Twos can go up at once. Nothing useful will ever be placed on them. From Threes on, stop for a second. A red 5 on the foundation can no longer hold a black 4, and you may need that place.</p>
+<p>A simple rule: keep the four suits within two ranks of each other. If hearts are at 7 while clubs are still at 3, you have probably removed something that the table needed. You can bring a card back down from a foundation in this game, though it costs 15 points, so treat it as an emergency exit.</p>
+<h2>Draw Three, explained slowly</h2>
+<p>In Draw Three you turn three cards and may use only the top one. When it is played, the one beneath becomes free. That sounds random until you notice something: if you go through the deck without playing any card, you will see exactly the same cards again on the next pass.</p>
+<p>Playing one card shifts all the ones behind it. That is your steering wheel. When you know a useful card is stuck in second place, play one card before it in the deck, and it will move to a new position on the next round. Good players go through the deck once just to look, and use it on the second pass.</p>
+<p>On stages with a limited number of passes, count them. The last pass is not the time for exploring.</p>
+<h2>How the score works here</h2>
+<ul>
+<li>A card to a foundation gives 10 points.</li>
+<li>If you place the next one within four seconds, there is a combo bonus that grows by 5 with every card in the chain.</li>
+<li>A card moved from the deck to a column gives 5.</li>
+<li>Turning over a hidden card in a column gives 5 as well.</li>
+<li>Taking a card back from a foundation costs 15.</li>
+<li>Winning adds a time bonus. It starts at 2,500 and loses 3 points for every second, so after almost 14 minutes it is gone.</li>
+</ul>
+<p>There is an easy way to use this. Do not send cards up one at a time. When you can see that five or six of them are ready, place them quickly one after another and let the chain grow. The same cards in the same order will bring noticeably more.</p>
+<h2>Getting three stars on the Grand Tour</h2>
+<p>Each stage has a time target and a move target, and people usually fail on the moves. A move that you undo in your head costs nothing. So look first, then move, and avoid shuffling a run back and forth between two columns.</p>
+<p>Win the stage once without caring about stars. The second time, you know its rules and its speed. If you miss the time by a few seconds, use taps in place of dragging, since a tapped card finds its best place alone. If you miss the moves, use the deck less.</p>
+<h2>When you are stuck</h2>
+<ol>
+<li>Go through the deck once more, slowly. The card you need may have passed while you were thinking about something else.</li>
+<li>Look for a run that can move as a group. Many players only see single cards.</li>
+<li>See whether a card on a foundation could come back and hold something important.</li>
+<li>Undo several steps to the last real choice and take the other road.</li>
+<li>Ask for a hint. It shows a possible move, which is not always the best one.</li>
+<li>Start again without regret. Some deals cannot be won by anybody.</li>
+</ol>
+<h2>Choosing rules for different players</h2>
+<p><b>For a first game,</b> choose Easy, Draw One and friendly deals. Any colour stacks on any other, every card may fill an empty column, and low cards are not buried. A beginner will win often enough to enjoy it.</p>
+<p><b>After a few wins,</b> switch only the stacking rule to alternating colours. It changes the game more than anything else, because now you have to plan.</p>
+<p><b>For experienced players,</b> choose Classic with Draw Three and fully random deals. Expect to lose many of them. The wins feel different.</p>
+<p>For older relatives, a theme with calm colours in fullscreen, with the effects turned down, is comfortable for the eyes. Show them Undo first. People relax when they know that nothing is final.</p>
+<h2>Words you will hear</h2>
+<ul>
+<li><b>Stock:</b> the face-down deck you draw from.</li>
+<li><b>Waste:</b> the face-up pile beside it.</li>
+<li><b>Tableau:</b> the seven columns.</li>
+<li><b>Foundation:</b> the four piles that begin with an Ace.</li>
+<li><b>Run or sequence:</b> neighbouring face-up cards in order, which move together.</li>
+<li><b>Pass:</b> one complete trip through the stock.</li>
+</ul>
+<h2>A good game for a short break</h2>
+<p>One game takes between five and fifteen minutes, and it has a clear end, which makes it a kinder break than scrolling. Decide on the number of games before you begin. "One game" is a promise that people keep. "Until I win" is how an evening disappears.</p>
+<p>It is also nice for two. One person moves the cards and the other may only ask questions: "What is under that one?" You will see how differently two people look at the same table, and the one who asks is often the one who finds the way out.</p>
+<h2>Play it with real cards</h2>
+<p>Take a normal deck without jokers. Deal one card face up and six face down to its right. Then put one face up on the second pile and one face down on each of the five after it. Continue until the last column has seven cards. Keep the other 24 as the stock. Without a computer nobody will stop an illegal move, so you will learn the rules properly, usually by breaking one of them in the third minute.</p>
+
+<p>Children can learn with Draw One and the first two suits only. Let them name the next card aloud before they move it. It is quiet practice for counting backwards, and they will not notice.</p></div><!--/words--></div><!--/more--><h2>Questions</h2>
   <details><summary>Is my progress saved?</summary><p>Yes, in this browser only.</p></details><details><summary>What’s the difference between Easy and Classic rules?</summary><p>Easy lets any colour stack and any card fill an empty column; Classic needs alternating colours and only Kings in empty columns.</p></details><details><summary>Can I play on my phone?</summary><p>Yes. Tap to move cards; landscape gives the most room.</p></details><!--morefaq--><details><summary>Is every game winnable?</summary><p>No. Some deals cannot be solved, especially in Draw Three. That&#x27;s part of the challenge.</p></details><details><summary>What&#x27;s the difference between Draw One and Draw Three?</summary><p>Draw One shows one card at a time and is more forgiving. Draw Three shows three, and only the top one can be played.</p></details><details><summary>How do I earn more stars on the Grand Tour?</summary><p>Stars reward beating the stage&#x27;s time and move targets, so plan moves before you make them.</p></details><!--/morefaq-->
   
 </section>
